@@ -20,7 +20,7 @@
 	"setting.gpu_level"		"0"
 	"setting.mat_vsync"		"0"
 	"setting.r_low_latency"		"0"
-	"setting.fps_max"		"264"
+	"setting.fps_max"		"0"
 	"setting.mat_viewportscale"		"1"
 	"setting.r_citadel_antialiasing"		"0"
 	"setting.r_citadel_upscaling"		"0"

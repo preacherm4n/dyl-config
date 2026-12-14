@@ -602,7 +602,7 @@ citadel_camera_use_vmdl_flatten_horizontal true
 citadel_camera_use_vmdl_flatten_vertical true
 
 //Character ability decals
-//r_drawdecals 0 // Don't render decals at all, uncomment if you dont want to see lash slam, warden ult black box, etc
+r_drawdecals 0 // Don't render decals at all, uncomment if you dont want to see lash slam, warden ult black box, etc
 
 //
 //
@@ -676,14 +676,14 @@ r_multiscattering 0
 r_citadel_disable_npr_lighting 1 // ~1 extra FPS but game looks terrible. Uncomment if you don't mind (devonly)
 r_arealights 0 // Disable area lights
 r_directional_lightmaps 0 // Disable directional lightmaps
-//r_lightmap_bicubic_filtering 0 // Bilinear lightmap filtering instead of bicubic
+r_lightmap_bicubic_filtering 0 // Bilinear lightmap filtering instead of bicubic
 r_lightmap_size 1 // 1px lightmap max (default 65536). Lightmaps cheap/disabled anyway
 r_lightmap_size_directional_irradiance 0 // 0px directional irradiance (default -1 = use r_lightmap_size)
 r_light_flickering_enabled 0 // Disable dynamic light flicker (devonly, default true)
 r_rendersun 0 // Disable sun lighting (cheat)
 lb_ssss_samples 1 // Disable subsurface scattering on characters (default 11 samples). Big GPU saver
 mat_max_lighting_complexity 0 // Cap lighting complexity at cheapest (cheat, default 8)
-//r_cubemap_normalization 0 // Skip cubemap normalization pass (devonly, default true). Minor GPU saver
+r_cubemap_normalization 0 // Skip cubemap normalization pass (devonly, default true). Minor GPU saver
 r_dashboard_render_quality 0 // Lower dashboard render quality (devonly, default true)
 mat_async_shader_load 1 // Async shader compile load (release, default false). Reduces shader-compile stutter
 r_environment_map_roughness_range "0.01 0.01" // Fade region for envmap sampling (default "0.2 0.3"). Rougher values skip envmaps; 0.01 0.01 = basically turn off map reflections
@@ -714,7 +714,7 @@ r_particle_cables_render 1 // Skip rendering cable/rope particle geometry (defau
 r_particle_cables_cast_shadows 0 // Cable particles don't cast shadows (default 1)
 r_particle_batch_collections 1 // Batch particle collections (devonly, default false). Fewer draw calls
 
-//r_particle_min_timestep 0.00241 // Min particle sim timestep (default 0). Throttle particle sim frequency slightly (thanks sqooky)
+r_particle_min_timestep 0.00241 // Min particle sim timestep (default 0). Throttle particle sim frequency slightly (thanks sqooky)
 r_particle_skip_postsim 1 // Skip particle post-sim step (devonly, default false). CPU saver
 r_physics_particle_op_spawn_scale 0 // Zero physics particle op spawn scale (devonly, default 1). Fewer physics-particle interactions
 r_particle_fixedrandomseeds 1 // Use fixed random seeds for particles (devonly, default false). Deterministic = cacheable, minor CPU saver
@@ -867,7 +867,7 @@ mem_level 1 // Low memory level (default 2)
 // r_citadel_glow_health_bars 0 // Disable glow health bars. ⚠ Makes health bars invisible through walls — gameplay readability hit
 citadel_boss_glow_disabled 1 // Disable boss glow (release, default false)
 citadel_trooper_glow_disabled false // Disable enemy trooper glow (release, default false)
-//citadel_in_world_item_panel_dpi 0.5 // In-world item panel texture scale (default 2) - 4x less VRAM
+citadel_in_world_item_panel_dpi 0.5 // In-world item panel texture scale (default 2) - 4x less VRAM
 citadel_hud_objective_health_idle_timeout 0 // Hide objective health HUD immediately (default 7)
 citadel_damage_offscreen_indicator_disabled 1 // (default true — reinforces) disable to see minion hp thru wall
 mat_set_shader_quality 0 // Force shader quality low (devonly). ⚠ May force shader recompiles; test first
