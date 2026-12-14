@@ -493,18 +493,18 @@
         FogCachedShadowAtlasHeight 0
         FogCachedShadowTileSize 0
         GpuLightBinnerSunLightFastPath 1
-        CSMCascadeResolution 2048
+        CSMCascadeResolution 0
         SunLightManagerCount 0
         SunLightManagerCountTools 0
-        DefaultShadowTextureWidth 6144
-        DefaultShadowTextureHeight 6144
-        DynamicShadowResolution 1
+        DefaultShadowTextureWidth 0
+        DefaultShadowTextureHeight 0
+        DynamicShadowResolution 0
 
         TransformTextureRowCount    1024
         TransformTextureRowCountToolsMode 6144
         SunLightMaxCascadeSize      4
         SunLightShadowRenderMode    Depth
-        NonTexturedGradientFog      1
+        NonTexturedGradientFog      0
         CubemapFog 0
         VolumetricFog 0
         FrameBufferCopyFormat R11G11B10F
@@ -584,7 +584,7 @@ citadel_damage_text_lifetime_new 0.1 // Accumulated damage numbers 0.1s (default
 // VIEW DISTANCE & POP-IN  (trade FPS vs visible popping)
 r_propsmaxdist 600 // Max prop draw distance (default 1200). Controls how far you see props
 r_size_cull_threshold 1.75 // remove obj/boxes/candles on the ground/trooper hp/etc far away (default 0.8), I play just fine on 1.75 so don't exceed 1.75, if you have problem with soul orb not showing at your prefered distance, lower the number.
-r_size_cull_threshold_shadow 1.0 // More aggressive shadow cull (default 0.2)
+r_size_cull_threshold_shadow 200 // More aggressive shadow cull (default 0.2)
 r_farz 4000 // Far clipping plane override (default -1 = map-controlled, then this). Lower = more FPS + more popping. Vindicta players: try 5000-7000
 r_mapextents 4500 // Max map dimension for far clip (default 16384). Lower = sooner far-clip + popping. Raise if buildings pop
 sc_screen_size_lod_scale_override 0.000001 // triangle sinner Force lowest LOD on everything (default -1). Biggest LOD FPS gain
@@ -624,7 +624,7 @@ r_citadel_cloak_blur_amount 0 // Disable cloak/blur post-effect (cheat, default 
 mat_colcorrection_disableentities 1 //uncomment if you want grey lookin game to gain a bit more fps
 
 // DECALS
-r_character_decal_resolution 128 // Character decal texture 128px (default 1024) - 16x less VRAM
+r_character_decal_resolution 0.01 // Character decal texture 128px (default 1024) - 16x less VRAM
 
 // SHADOWS
 r_citadel_shadow_quality 0 // Disable shadow quality (Citadel path)
@@ -647,7 +647,7 @@ lb_dynamic_shadow_resolution 0 // No dynamic shadow resolution adjustment (devon
 lb_dynamic_shadow_resolution_base 16 // 16px base (default 1024). Shadows off anyway
 lb_dynamic_shadow_penumbra 0 // Disable shadow penumbra (default true)
 lb_sun_csm_size_cull_threshold_texels 100 // Cull CSM objects at 100 texels (default 10)
-lb_barnlight_shadowmap_scale 0.5 // Halve barnlight shadowmap resolution (release, default 1)
+lb_barnlight_shadowmap_scale 0.01 // Halve barnlight shadowmap resolution (release, default 1)
 lb_enable_shadow_casting 0 // Disable all stationary/dynamic shadow casting (devonly)
 lb_timesliced_shadows_dynamic_size 0 // Disable timesliced shadow dynamic resizing (default true)
 sc_disable_spotlight_shadows 1 // Disable spotlight shadow rendering (cheat, default false)
@@ -708,7 +708,7 @@ r_citadel_distancefield_down_sample 0 // DF downsample 0 (default 1). Reinforces
 // PARTICLES & EFFECTS (big CPU saver)
 r_particle_max_detail_level 0 // Only spawn lowest-detail particle systems (default -1)
 r_particle_max_draw_distance 300000 // Reduce particle draw distance (default 1e6) oh yeah this one also cull the trooper hp bar for some reason
-r_particle_max_size_cull 256 // Lower threshold before particles skip culling (default 0 = no cull)
+r_particle_max_size_cull 1200 // Lower threshold before particles skip culling (default 0 = no cull)
 
 r_particle_cables_render 1 // Skip rendering cable/rope particle geometry (default 0? keep 1 = render minimal)
 r_particle_cables_cast_shadows 0 // Cable particles don't cast shadows (default 1)
@@ -718,10 +718,10 @@ r_particle_min_timestep 0.00241 // Min particle sim timestep (default 0). Thrott
 r_particle_skip_postsim 1 // Skip particle post-sim step (devonly, default false). CPU saver
 r_physics_particle_op_spawn_scale 0 // Zero physics particle op spawn scale (devonly, default 1). Fewer physics-particle interactions
 r_particle_fixedrandomseeds 1 // Use fixed random seeds for particles (devonly, default false). Deterministic = cacheable, minor CPU saver
-cl_particle_fallback_base 1 // Enable fallback to cheaper particle FX under load (default 0)
-cl_particle_fallback_multiplier 2 // More aggressively use cheap particle fallbacks (default 0)
-cl_particle_sim_fallback_threshold_ms 1 // Lower threshold before fallback (default 6)
-cl_particle_sim_fallback_base_multiplier 10 // More aggressive fallback once over threshold (default 5)
+cl_particle_fallback_base 10 // Enable fallback to cheaper particle FX under load (default 0)
+cl_particle_fallback_multiplier 10 // More aggressively use cheap particle fallbacks (default 0)
+cl_particle_sim_fallback_threshold_ms 0 // Lower threshold before fallback (default 6)
+cl_particle_sim_fallback_base_multiplier 100 // More aggressive fallback once over threshold (default 5)
 cl_max_particle_pvs_aabb_edge_length 50 // Cull particle systems outside smaller PVS AABB (default 100)
 cl_particle_batch_mode 1 // Batch particle processing (default 1 — reinforces)
 cl_impacteffects 0 // Disable client impact effects (bullet hit FX) (devonly)
@@ -775,8 +775,8 @@ cloth_sim_on_tick 0 // Disable per-tick cloth simulation (devonly)
 cloth_update 0 // Disable cloth update altogether (devonly) you can use this if you use mods that remove character cloaks/coats/etc
 r_strip_invisible_during_sceneobject_update 1 // Strip invisible objects during scene update (devonly, default false). CPU saver
 // Instanced mesh LOD/cull (trees, rocks, props):
-sc_instanced_mesh_lod_bias 3 // Force lower LOD on instanced meshes (devonly, default 1.25)
-sc_instanced_mesh_size_cull_bias 3 // More aggressive size cull on instanced meshes (devonly, default 1.5)
+sc_instanced_mesh_lod_bias 15 // Force lower LOD on instanced meshes (devonly, default 1.25)
+sc_instanced_mesh_size_cull_bias 10 // More aggressive size cull on instanced meshes (devonly, default 1.5)
 sc_instanced_mesh_size_cull_bias_shadow 10 // Shadow size cull bias (default 2). Shadows off anyway
 sc_instanced_mesh_motion_vectors 0 // Disable motion vectors for instanced meshes (devonly, default true). No TAA = no need
 sc_instanced_mesh_opaque_fade 0 // Disable opaque fade for instanced meshes (devonly, default true). Removes fade passes
@@ -805,7 +805,7 @@ cl_interp_parallel 1 // Run interpolation in parallel for entities with no child
 
 
 // TEXTURE STREAMING & QUALITY
-r_texture_lod_scale 2 // Bias textures to lower mips — blurrier, less VRAM (cheat)
+r_texture_lod_scale 8 // Bias textures to lower mips — blurrier, less VRAM (cheat)
 r_fallback_texture_lod_scale 8 // Fallback geo uses 8x lower mip (default 2) (cheat)
 r_texture_stream_max_resolution 1 // Cap texture resolution at 512px (default unlimited)
 r_texturefilteringquality 0 // Bilinear filtering (cheapest)
@@ -860,13 +860,13 @@ panorama_max_overlay_fps 30 // Cap overlay UI FPS at 30 (devonly, default 60)
 
 
 // MISC QUALITY KNOBS  (glow, HUD, damage numbers) Z
-"citadel_trooper_outline_enabled" "true"
+"citadel_trooper_outline_enabled" "false"
 citadel_video_preset 0 // Lowest video preset (default 3)
 mem_level 1 // Low memory level (default 2)
 //r_citadel_npr_outlines 0918 // Disable NPR cartoon character outlines (cheat)
 // r_citadel_glow_health_bars 0 // Disable glow health bars. ⚠ Makes health bars invisible through walls — gameplay readability hit
 citadel_boss_glow_disabled 1 // Disable boss glow (release, default false)
-citadel_trooper_glow_disabled false // Disable enemy trooper glow (release, default false)
+citadel_trooper_glow_disabled true // Disable enemy trooper glow (release, default false)
 citadel_in_world_item_panel_dpi 0.5 // In-world item panel texture scale (default 2) - 4x less VRAM
 citadel_hud_objective_health_idle_timeout 0 // Hide objective health HUD immediately (default 7)
 citadel_damage_offscreen_indicator_disabled 1 // (default true — reinforces) disable to see minion hp thru wall
@@ -877,7 +877,7 @@ r_citadel_npr_force_solid_outline 1
 // LIGHTING EXTREME 
 lb_enable_stationary_lights 0 // Disable stationary lights
 lb_enable_sunlight 0 // Disable sunlight (reinforces r_rendersun 0)
-lb_enable_baked_shadows 1 // Use baked shadows (lighter on rendering)
+lb_enable_baked_shadows 0 // Use baked shadows (lighter on rendering)
 lb_enable_fog_mixed_shadows 0 // Disable fog-mixed shadows
 lb_mixed_shadows 0 // Disable mixed shadows (default true)
 lb_max_visible_envmaps_override -1 // Cap envmap reflections (default -1)
@@ -982,6 +982,171 @@ citadel_unit_status_healthbar_highlight_speed "100"
 
 
 
+// ============================================================================
+// MAX-PERFORMANCE ADDITIONS (merged from a second max-fps gameinfo.gi)
+// Shadows / lighting
+lb_csm_override_staticgeo_cascades_value 0
+sc_disable_shadow_materials 1
+csm_cascade0_override_dist 0
+csm_cascade1_override_dist 0
+csm_cascade2_override_dist 0
+csm_cascade3_override_dist 0
+csm_max_dist_between_caster_and_receiver 0
+csm_res_override_0 1
+csm_res_override_1 1
+csm_res_override_2 1
+csm_res_override_3 1
+csm_viewmodel_shadows false
+lb_barnlight_shadow_use_precomputed_vis 0
+sc_instanced_mesh_lod_bias_shadow 10
+r_flashlightbrightness 0
+r_flashlightfar 0
+r_flashlightshadowatten 0
+r_flashlightambient 0
+r_flashlightconstant 0
+r_citadel_ssao_bent_normals false
+r_citadel_ssao_denoise_passes 0
+r_citadel_ssao_radius 0
+r_ssao_strength 0
+r_gbuffer_disable_npr_lighting true
+sc_hdr_enabled_override 0
+r_max_portal_render_targets 2
+r_citadel_glow_health_bars false
+r_citadel_cloak_refract_amount 0
+citadel_trooper_friendly_glow_disabled true
+thumper_use_plane_reflection false
+shake_show false
+
+// Scene system culling / batching
+sc_aggregate_bvh_threshold 16
+sc_layer_batch_threshold 16
+sc_allow_dynamic_constant_batching 1
+sc_disable_culling_boxes 1
+sc_allow_precomputed_vismembers 1
+sc_barnlight_enable_precomputed_vis 1
+sc_force_single_display_list_per_layer 1
+sc_aggregate_gpu_occlusion_culling 1
+sc_aggregate_gpu_vis_culling 1
+sc_aggregate_gpu_culling true
+sc_instanced_mesh_gpu_culling true
+sc_max_framebuffer_copies_per_layer 0
+sc_dithered_lod_transition_amt 0
+sc_clutter_density_none_size 0.1
+sc_clutter_density_full_size 0.5
+r_grass_density_mode 0
+r_grass_alpha_test 0
+r_draw_particle_children_with_parents 0
+r_decals_max_on_deformables 0
+r_decals_overlap_threshold 5
+r_drawmodeldecals 0
+r_character_decal_monitor_render_res 64
+mesh_calculate_curvature_smooth_pass_count 0
+r_pipeline_stats_use_flush_api 0
+r_flush_on_pooled_ib_resize false
+wind_system_temporal_smoothing false
+wind_system_default_resolution_xy 64
+citadel_per_weapon_per_surface_impact_effects false
+
+// Particles
+r_particle_model_new8 0
+r_particle_cables_render_meshlets false
+r_particle_model_per_thread_count 64
+r_limit_particle_job_duration 1
+r_late_particle_job_sync 1
+r_threaded_particles 1
+
+// Cloth / rope / IK / animation (CPU)
+presettle_cloth_iterations 0
+pred_cloth_pos_max 0
+pred_cloth_pos_multiplier 0
+pred_cloth_pos_strength 0
+pred_cloth_rot_high 0
+pred_cloth_rot_low 0
+pred_cloth_rot_multiplier 0
+phys_threaded_cloth_bone_update 1
+phys_threaded_kinematic_bone_update 1
+phys_threaded_transform_update 1
+ragdoll_parallel_pose_control 1
+rope_subdiv 0
+rope_wind_dist 0
+rope_smooth_enlarge 0
+rope_smooth_maxalpha 0
+rope_smooth_maxalphawidth 0
+rope_smooth_minalpha 0
+rope_smooth_minwidth 0
+r_haircull_percent 100
+ik_enable 0
+ik_final_fixup_enable 0
+ik_fabrik_align_chain 0
+cl_eye_yaw_multiplier 0
+cl_skel_constraints_enable 0
+cl_bone_cache_optimization 1
+animgraph_enable_parallel_preupdate true
+animgraph_enable_parallel_op_evaluation true
+animgraph_enable_dirty_netvar_optimization true
+animgraph_footlock_enabled false
+animgraph_slowdownonslopes_enabled false
+cl_skip_hierarchy_update_for_unchanged_entities true
+
+// Physics
+phys_multithreading_enabled 1
+phys_dynamic_scaling false
+phys_expensive_shape_threshold 100
+phys_continuous_kinematic_update 0
+cl_phys_sleep_enable 1
+cl_phys_networked_start_sleep true
+cl_phys_animated_hierarchy false
+cl_physics_highlight_active 0
+phys_highlight_expensive_objects_strength 0
+props_break_apply_radial_forces false
+nav_pathfind_multithread 1
+nav_obstruction_async_update true
+
+// Client prediction / threading
+cl_pred_optimize true
+cl_pred_parallel_postnetwork true
+cl_parallel_readpacketentities 1
+cl_parallel_readpacketentities_threshold 2
+enable_priority_boost 1
+update_voices_low_priority true
+fs_async_threads -1
+battery_saver false
+
+// Textures / streaming (tiny mips, fewer streaming ops)
+r_texture_pool_size 256
+r_texture_stream_mip_bias 16
+r_texture_stream_resolution_bias 0.01
+r_texture_budget_update_period 0.5
+r_texture_pool_reduce_rate 512
+r_texture_budget_dynamic 1
+r_texture_budget_threshold 0.7
+r_texture_nonstreaming_load 1
+r_texture_stream_throttle_count_over_budget 0
+
+// Audio CPU
+snd_mix_async 1
+soundsystem_update_async 1
+snd_steamaudio_num_threads 4
+snd_use_baked_occlusion 1
+dsp_slow_cpu 1
+
+// Panorama (UI) CPU
+panorama_use_new_occlusion_invalidation 1
+panorama_temp_comp_layer_min_dimension 128
+panorama_async_compute_mipgen 1
+panorama_draw_text_fast_path 1
+panorama_draw_text_fast_path_text_shadow 1
+panorama_hsbc_through_fast_path 1
+panorama_use_backbuffer_directly 1
+panorama_script_cache_enabled 1
+panorama_disable_descendant_filtering true
+panorama_clear_frames_on_device_restore 0
+panorama_transition_time_factor 2
+
+// EXTREME, OFF BY DEFAULT: renders the 3D view at 1% scale -> unplayable. Uncomment only to test the floor.
+//mat_viewportscale 0.01
+// ============================================================================
+
 //Everyone's always telling you to be humble. When was the last time someone told you to be great?
  
         "rate"
@@ -1079,8 +1244,8 @@ citadel_unit_status_healthbar_highlight_speed "100"
         "disable_source_soundscape_trace"       "1"
     
 
-        "fps_max"       "400"
-        "fps_max_ui"    "120"
+        "fps_max"       "0"
+        "fps_max_ui"    "60"
 
         "in_button_double_press_window" "0.3"
 
@@ -1109,7 +1274,7 @@ citadel_unit_status_healthbar_highlight_speed "100"
 
         "snd_event_browser_focus_events" "true"
 
-        "cl_max_particle_pvs_aabb_edge_length" "100"
+        "cl_max_particle_pvs_aabb_edge_length" "50"
         
         // Particles
         "cl_aggregate_particles" "true"
