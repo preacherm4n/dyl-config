@@ -772,7 +772,7 @@ scene_clientflex 0 // Disable client-side flex (facial) animation (default true)
 cl_enable_eye_occlusion 0 // Disable eye occlusion queries (default true)
 enable_boneflex 0 // Disable bone flex — skeletal vertex deformation (cl, a — works live)
 cloth_sim_on_tick 0 // Disable per-tick cloth simulation (devonly)
-//cloth_update 0 // Disable cloth update altogether (devonly) you can use this if you use mods that remove character cloaks/coats/etc
+cloth_update 0 // Disable cloth update altogether (devonly) you can use this if you use mods that remove character cloaks/coats/etc
 r_strip_invisible_during_sceneobject_update 1 // Strip invisible objects during scene update (devonly, default false). CPU saver
 // Instanced mesh LOD/cull (trees, rocks, props):
 sc_instanced_mesh_lod_bias 3 // Force lower LOD on instanced meshes (devonly, default 1.25)
