@@ -815,7 +815,7 @@ panorama_max_overlay_fps 30 // Cap overlay UI FPS at 30 (devonly, default 60)
 
 
 // MISC QUALITY KNOBS  (glow, HUD, damage numbers) Z
-"citadel_trooper_outline_enabled" "false"
+"citadel_trooper_outline_enabled" "true"
 citadel_video_preset 0 // Lowest video preset (default 3)
 mem_level 1 // Low memory level (default 2)
 //r_citadel_npr_outlines 0918 // Disable NPR cartoon character outlines (cheat)
@@ -963,7 +963,6 @@ r_citadel_ssao_bent_normals false
 r_citadel_ssao_denoise_passes 0
 r_citadel_ssao_radius 0
 r_ssao_strength 0
-r_gbuffer_disable_npr_lighting true
 sc_hdr_enabled_override 0
 r_max_portal_render_targets 2
 r_citadel_glow_health_bars false
