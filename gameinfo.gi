@@ -730,7 +730,7 @@ cloth_sim_on_tick 0 // Disable per-tick cloth simulation (devonly)
 cloth_update 0 // Disable cloth update altogether (devonly) you can use this if you use mods that remove character cloaks/coats/etc
 r_strip_invisible_during_sceneobject_update 1 // Strip invisible objects during scene update (devonly, default false). CPU saver
 // Instanced mesh LOD/cull (trees, rocks, props):
-sc_instanced_mesh_lod_bias 15 // Force lower LOD on instanced meshes (devonly, default 1.25)
+sc_instanced_mesh_lod_bias 3 // Force lower LOD on instanced meshes (devonly, default 1.25)
 sc_instanced_mesh_size_cull_bias 10 // More aggressive size cull on instanced meshes (devonly, default 1.5)
 sc_instanced_mesh_size_cull_bias_shadow 10 // Shadow size cull bias (default 2). Shadows off anyway
 sc_instanced_mesh_motion_vectors 0 // Disable motion vectors for instanced meshes (devonly, default true). No TAA = no need
@@ -760,7 +760,7 @@ cl_interp_parallel 1 // Run interpolation in parallel for entities with no child
 
 
 // TEXTURE STREAMING & QUALITY
-r_texture_lod_scale 8 // Bias textures to lower mips — blurrier, less VRAM (cheat)
+r_texture_lod_scale 2 // Bias textures to lower mips — blurrier, less VRAM (cheat)
 r_fallback_texture_lod_scale 8 // Fallback geo uses 8x lower mip (default 2) (cheat)
 r_texture_stream_max_resolution 1 // Cap texture resolution at 512px (default unlimited)
 r_texturefilteringquality 0 // Bilinear filtering (cheapest)
@@ -1068,8 +1068,6 @@ battery_saver false
 
 // Textures / streaming (tiny mips, fewer streaming ops)
 r_texture_pool_size 256
-r_texture_stream_mip_bias 16
-r_texture_stream_resolution_bias 0.01
 r_texture_budget_update_period 0.5
 r_texture_pool_reduce_rate 512
 r_texture_budget_dynamic 1
