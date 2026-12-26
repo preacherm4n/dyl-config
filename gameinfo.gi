@@ -821,7 +821,7 @@ mem_level 1 // Low memory level (default 2)
 //r_citadel_npr_outlines 0918 // Disable NPR cartoon character outlines (cheat)
 // r_citadel_glow_health_bars 0 // Disable glow health bars. ⚠ Makes health bars invisible through walls — gameplay readability hit
 citadel_boss_glow_disabled 1 // Disable boss glow (release, default false)
-citadel_trooper_glow_disabled true // Disable enemy trooper glow (release, default false)
+citadel_trooper_glow_disabled false // Disable enemy trooper glow (release, default false)
 citadel_in_world_item_panel_dpi 0.5 // In-world item panel texture scale (default 2) - 4x less VRAM
 citadel_hud_objective_health_idle_timeout 0 // Hide objective health HUD immediately (default 7)
 citadel_damage_offscreen_indicator_disabled 1 // (default true — reinforces) disable to see minion hp thru wall
@@ -965,9 +965,6 @@ r_citadel_ssao_radius 0
 r_ssao_strength 0
 sc_hdr_enabled_override 0
 r_max_portal_render_targets 2
-r_citadel_glow_health_bars false
-r_citadel_cloak_refract_amount 0
-citadel_trooper_friendly_glow_disabled true
 thumper_use_plane_reflection false
 shake_show false
 
@@ -983,7 +980,6 @@ sc_aggregate_gpu_occlusion_culling 1
 sc_aggregate_gpu_vis_culling 1
 sc_aggregate_gpu_culling true
 sc_instanced_mesh_gpu_culling true
-sc_max_framebuffer_copies_per_layer 0
 sc_dithered_lod_transition_amt 0
 sc_clutter_density_none_size 0.1
 sc_clutter_density_full_size 0.5
